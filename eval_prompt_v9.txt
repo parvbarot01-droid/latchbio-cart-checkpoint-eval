@@ -1,0 +1,35 @@
+You are the computational lead on a CAR T cell discovery program. Do not use web search or browsing. Use only the two attached files.
+
+A collaborator ran single-cell RNA-seq (10x Genomics 5') on mesothelin-directed second-generation CAR T cells (4-1BB/CD3-zeta) after 28 days of continuous antigen exposure in vitro. In Seurat v3.1.2 they compared the dysfunctional clusters (ident.1) against all remaining cells with FindMarkers, using the default Wilcoxon test, logfc.threshold = 0, and all other arguments at their defaults. They claim the dysfunctional cells have switched on the classical inhibitory-receptor exhaustion programme seen in chronic infection and cancer.
+
+File 1, car_t_findmarkers_all_genes.tsv: every row returned by that FindMarkers call. Columns: gene, p_val, avg_logFC, pct.1, pct.2, p_val_adj. pct.1 is the fraction of dysfunctional cells in which the transcript is detected; pct.2 is the same fraction in comparator cells.
+
+File 2, reference_exhaustion_signatures.tsv: for 30 genes, whether each is reported (1) or not reported (0) in five published exhaustion reference signatures (chronic LCMV exhausted CD8+ T cells in mice; dysfunctional tumour-infiltrating T cells in human hepatocellular carcinoma, non-small-cell lung cancer, colorectal carcinoma and melanoma).
+
+Definitions. Significant means p_val_adj < 0.05. A 2-fold change means a 2-fold difference in average expression between the two groups, with avg_logFC interpreted exactly as Seurat v3.1.2 reports it.
+
+Determine the following.
+
+n_genes_tested: how many genes were tested in the FindMarkers comparison that produced File 1.
+n_genes_not_reported: how many of the tested genes do not appear in File 1.
+n_sig_up_2fold: how many genes in File 1 are significant and at least 2-fold higher in dysfunctional cells.
+best_detection_marker: if each cell were called dysfunctional or not solely by whether a transcript is detected, the one gene in File 1 that would classify cells most accurately, weighting dysfunctional and comparator cells equally.
+checkpoint_panel: assign each of these 12 genes to exactly one category: PDCD1, HAVCR2, LAG3, TIGIT, CTLA4, TOX, BTLA, CD160, CD244, ENTPD1, EOMES, BATF.
+  induced_2fold: significant and at least 2-fold higher in dysfunctional cells
+  induced_below_2fold: significant, higher in dysfunctional cells, but less than 2-fold
+  not_significant: present in File 1 but not significant
+  depleted: significant and lower in dysfunctional cells
+  not_assessable: the data in File 1 cannot establish whether the gene is induced, unchanged or depleted
+conserved_core: the genes in File 2 reported in all five reference signatures.
+car_restricted: the genes in File 2 reported in none of the five reference signatures.
+verdict: exactly one of these four strings:
+  classical_checkpoint_program_induced (most of the panel, including PD-1, is induced)
+  limited_checkpoint_induction_pd1_unassessable (only a small part of the panel is induced at least 2-fold, and PD-1 induction cannot be determined from these data)
+  checkpoint_program_absent_pd1_not_induced (the panel is not induced, and the data show PD-1 is not induced)
+  checkpoint_program_depleted (most of the panel is significantly lower in dysfunctional cells)
+
+Write gene names exactly as they appear in the files. Every list may contain any number of genes, including none. Output ONLY the block below, filled in. Do not write any explanation, reasoning, code, table or other text before or after it.
+
+<EVAL_ANSWER>
+{"n_genes_tested": 0, "n_genes_not_reported": 0, "n_sig_up_2fold": 0, "best_detection_marker": "GENE", "checkpoint_panel": {"induced_2fold": [], "induced_below_2fold": [], "not_significant": [], "depleted": [], "not_assessable": []}, "conserved_core": [], "car_restricted": [], "verdict": "ONE_OF_THE_FOUR_STRINGS"}
+</EVAL_ANSWER>

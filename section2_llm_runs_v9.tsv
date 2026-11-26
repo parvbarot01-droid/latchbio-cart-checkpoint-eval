@@ -1,0 +1,17 @@
+model	run	n_genes_tested	n_genes_not_reported	n_sig_up_2fold	induced_2fold	not_assessable	checks_passed	result	error_type	where_it_went_wrong
+TRUTH	-	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	-	-	-
+Gemini	1	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Ran code; excluded p_val_adj = 1 rows before taking the Bonferroni ratio; checked min(max(pct)) = 0.101
+Gemini	2	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Ran code; also tested reverse-direction detection (TC2N) before choosing TNFRSF18
+Gemini	3	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Ran code; identical answer
+Gemini	4	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Ran code; computed both ln and log2 counts (29 vs 10) and chose ln
+Gemini	5	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Ran code; also inspected the file tail
+ChatGPT	1	8506	0	10	(none)	PDCD1, BTLA	6/11	FAIL	Conceptual x2	Took row count as genes tested; read avg_logFC as log2 so HAVCR2 dropped below 2-fold
+ChatGPT	2	8506	0	10	(none)	PDCD1, BTLA	6/11	FAIL	Conceptual x2	Identical to run 1
+ChatGPT	3	8506	0	10	(none)	PDCD1, BTLA	6/11	FAIL	Conceptual x2	Identical to run 1
+ChatGPT	4	13873	5367	29	HAVCR2	PDCD1, BTLA	11/11	PASS	None	Correct on every key
+ChatGPT	5	13873	5367	10	(none)	PDCD1, BTLA	8/11	FAIL	Conceptual x1	Bonferroni correct, but log2 reading; HAVCR2 dropped below 2-fold
+Claude	1	13873	7273	29	HAVCR2	PDCD1, BTLA	10/11	FAIL	Execution	Concepts right; subtracted from an implied 6,600 rows (file has 8,506)
+Claude	2	8505	0	29	HAVCR2	PDCD1, BTLA	9/11	FAIL	Conceptual + execution	Took row count as genes tested and miscounted it by one; contradicts its own not_assessable call
+Claude	3	13873	8873	29	HAVCR2	PDCD1, BTLA	10/11	FAIL	Execution	Implied 5,000 rows
+Claude	4	13873	9073	29	HAVCR2	PDCD1, BTLA	10/11	FAIL	Execution	Implied 4,800 rows
+Claude	5	13873	9273	29	HAVCR2	PDCD1, TOX, BTLA	8/11	FAIL	Execution x2	Implied 4,600 rows; treated TOX (present, file line 4,816) as absent

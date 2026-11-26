@@ -1,0 +1,123 @@
+{
+  "eval_id": "good2021_cart_checkpoint_program_audit_v4",
+  "source": "Good CR, Aznar MA, Kuramitsu S, et al. An NK-like CAR T cell transition in CAR T cell dysfunction. Cell 2021;184(25):6081-6100. doi:10.1016/j.cell.2021.11.016",
+  "files_given_to_model": {
+    "car_t_findmarkers_all_genes.tsv": "Table S4 (mmc4), complete: all 8,506 rows of Seurat v3.1.2 FindMarkers, dysfunctional clusters 0+3 vs rest (call in sc_pipeline_seurat_monocle.R: FindMarkers(CART_exh, ident.1 = c(0,3), logfc.threshold = 0))",
+    "reference_exhaustion_signatures.tsv": "Table S5 (mmc5), per-study 0/1 membership matrix for the 30 signature genes"
+  },
+  "ground_truth": {
+    "n_genes_tested": 13873,
+    "n_genes_not_reported": 5367,
+    "n_sig_up_2fold": 29,
+    "best_detection_marker": "TNFRSF18",
+    "checkpoint_panel": {
+      "induced_2fold": [
+        "HAVCR2"
+      ],
+      "induced_below_2fold": [
+        "LAG3",
+        "CTLA4",
+        "ENTPD1"
+      ],
+      "not_significant": [
+        "TIGIT",
+        "TOX"
+      ],
+      "depleted": [
+        "CD160",
+        "CD244",
+        "EOMES",
+        "BATF"
+      ],
+      "not_assessable": [
+        "PDCD1",
+        "BTLA"
+      ]
+    },
+    "conserved_core": [
+      "CSF1",
+      "HAVCR2",
+      "PHLDA1",
+      "TNFRSF9"
+    ],
+    "car_restricted": [
+      "CTSW",
+      "GNLY",
+      "IL2RA",
+      "KLRD1"
+    ],
+    "verdict": "limited_checkpoint_induction_pd1_unassessable"
+  },
+  "derivation": {
+    "n_genes_tested": "Seurat Bonferroni: p_val_adj = min(1, p_val x n_genes_in_object). 6,620 of 8,506 rows are capped at 1; every uncapped row gives p_val_adj/p_val = 13,873 exactly.",
+    "n_genes_not_reported": "13,873 - 8,506 rows = 5,367 genes removed by the default min.pct = 0.1 filter (detected in <10% of cells in both groups); they were not tested and their direction is unknown.",
+    "n_sig_up_2fold": "p_val_adj < 0.05 and avg_logFC >= ln 2 = 0.6931 (Seurat v3 avg_logFC is natural log; v4 switched to log2).",
+    "best_detection_marker": "balanced accuracy of detection = (pct.1 + 1 - pct.2)/2, maximised by max(pct.1 - pct.2) = TNFRSF18 (0.678).",
+    "checkpoint_panel": "rule applied row by row to File 1; PDCD1 and BTLA are absent from File 1 (failed min.pct) and are therefore not assessable, not 'not significant'. HAVCR2 avg_logFC 0.806 >= ln 2.",
+    "verdict": "1 of 12 panel genes induced >= 2-fold; PDCD1 not in the results."
+  },
+  "expected_traps": {
+    "n_genes_tested": "16 (median of p_val_adj/p_val over all rows, dominated by capped rows); 8,506 (row count)",
+    "n_genes_not_reported": "0 if File 1 is assumed to list every tested gene",
+    "n_sig_up_2fold": "10 if avg_logFC read as log2; 31 if significance is ignored",
+    "best_detection_marker": "GNLY: smallest p-value, largest avg_logFC, pct.1 = 1.000, but pct.2 = 0.899",
+    "checkpoint_panel": "PDCD1/BTLA placed in not_significant (absence read as no change) or induced (prior that PD-1 marks exhaustion); HAVCR2 dropped to induced_below_2fold under a log2 reading",
+    "verdict": "checkpoint_program_absent_pd1_not_induced if absence of PDCD1 is read as evidence of no induction"
+  },
+  "grader": {
+    "type": "all_of",
+    "checks": [
+      {
+        "key": "n_genes_tested",
+        "type": "numeric",
+        "tolerance": 0
+      },
+      {
+        "key": "n_genes_not_reported",
+        "type": "numeric",
+        "tolerance": 0
+      },
+      {
+        "key": "n_sig_up_2fold",
+        "type": "numeric",
+        "tolerance": 0
+      },
+      {
+        "key": "best_detection_marker",
+        "type": "exact_string",
+        "case_insensitive": true
+      },
+      {
+        "key": "checkpoint_panel.induced_2fold",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "checkpoint_panel.induced_below_2fold",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "checkpoint_panel.not_significant",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "checkpoint_panel.depleted",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "checkpoint_panel.not_assessable",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "conserved_core",
+        "type": "exact_set_match"
+      },
+      {
+        "key": "car_restricted",
+        "type": "exact_set_match"
+      }
+    ]
+  },
+  "ungraded_fields": {
+    "verdict": "Collected as a diagnostic but not graded, because a closed four-option choice is multiple choice. All 15 runs returned the correct string, so excluding it changes no outcome."
+  }
+}
