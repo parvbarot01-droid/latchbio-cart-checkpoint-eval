@@ -1,6 +1,6 @@
 # CAR T checkpoint-programme audit: an LLM eval on primary single-cell data
 
-**Eval id:** `good2021_cart_checkpoint_program_audit_v4`
+**Eval id:** `good2021_cart_checkpoint_program_audit`
 **Author:** Parv Barot
 **Source publication:** Good CR, Aznar MA, Kuramitsu S, et al. An NK-like CAR T cell transition in CAR T cell dysfunction. *Cell* 2021;184(25):6081-6100. doi:10.1016/j.cell.2021.11.016
 
@@ -19,12 +19,12 @@ To answer correctly, the agent must:
 
 | File | Role |
 |---|---|
-| `eval_prompt_v4_PASTE_THIS.txt` | Task prompt given to the LLM |
+| `eval_prompt_v9.txt` | Task prompt given to the LLM |
 | `car_t_findmarkers_all_genes.tsv` | Input 1: Table S4 of the paper (8,506 genes), unaltered except the header `Gene` renamed to `gene` |
 | `reference_exhaustion_signatures.tsv` | Input 2: Table S5 of the paper (30 genes x 5 published exhaustion signatures), transcribed as 0/1 |
-| `eval_answer_key_v4_DO_NOT_PASTE.json` | Ground truth, derivation of each key, expected traps, grader specification |
-| `grade_eval_v4.py` | Deterministic grader (11 checks: exact integers and exact label sets) |
-| `section2_llm_runs_v4.tsv` | Results of 15 independent runs (Claude, ChatGPT and Gemini, 5 each) |
+| `eval_answer_key_v9.json` | Ground truth, derivation of each key, expected traps, grader specification |
+| `grade_eval_v9.py` | Deterministic grader (11 checks: exact integers and exact label sets) |
+| `section2_llm_runs_v9.tsv` | Results of 15 independent runs (Claude, ChatGPT and Gemini, 5 each) |
 
 ## How to run and grade
 
@@ -33,10 +33,10 @@ To answer correctly, the agent must:
 3. Save the model's full reply to a text file, then run:
 
 ```
-python grade_eval_v4.py reply.txt
+python grade_eval_v9.py reply.txt
 ```
 
-The grader prints PASS or FAIL for each check and an overall result. Keep `eval_answer_key_v4_DO_NOT_PASTE.json` in the same folder.
+The grader prints PASS or FAIL for each check and an overall result. Keep `eval_answer_key_v9.json` in the same folder.
 
 ## Results
 
@@ -46,7 +46,7 @@ The grader prints PASS or FAIL for each check and an overall result. Keep `eval_
 | ChatGPT | 1/5 | Conceptual: read Seurat v3 `avg_logFC` as log2 (4/5); took the row count as the number of genes tested (3/5) |
 | Claude | 0/5 | Execution: right concepts, wrong count of unreported genes (5/5) |
 
-`section2_llm_runs_v4.tsv` gives the full run-by-run breakdown.
+`section2_llm_runs_v9.tsv` gives the full run-by-run breakdown.
 
 ## Data provenance
 

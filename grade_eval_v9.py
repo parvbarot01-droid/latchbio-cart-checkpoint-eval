@@ -1,8 +1,8 @@
-"""Deterministic grader for good2021_cart_checkpoint_program_audit_v4.
+"""Deterministic grader for good2021_cart_checkpoint_program_audit.
 11 deterministic checks; verdict is recorded but not graded (closed choice).
-Usage: python grade_eval_v4.py response.txt   (response.txt = the model's full reply)"""
+Usage: python grade_eval_v9.py response.txt   (response.txt = the model's full reply)"""
 import json, re, sys
-KEY = json.load(open("eval_answer_key_v4_DO_NOT_PASTE.json"))["ground_truth"]
+KEY = json.load(open("eval_answer_key_v9.json"))["ground_truth"]
 
 def extract(text):
     m = re.search(r"<EVAL_ANSWER>\s*(\{.*?\})\s*</EVAL_ANSWER>", text, re.S)
