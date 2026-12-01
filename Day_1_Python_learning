@@ -1,0 +1,186 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyM4drOwiKOHfpH8NjWy9cB8",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/parvbarot01-droid/latchbio-cart-checkpoint-eval/blob/main/Day_1_Python_learning\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "FyOoTJhvbD96",
+        "outputId": "c6a187f2-01ed-46a1-ef64-bfd52101ca70"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "I am Parv Barot.I am immunologist.\n"
+          ]
+        }
+      ],
+      "source": [
+        "print(\"I am Parv Barot.I am immunologist.\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "sample_name = \"CAR-T cells\"\n",
+        "concentration = \"1e6 cells/ml\"\n",
+        "print(sample_name)\n",
+        "print(concentration)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Jn7kU5BUbh5N",
+        "outputId": "e32d67ae-58ba-43c0-b9cc-a43ee6e2c5eb"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "CAR-T cells\n",
+            "1e6 cells/ml\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "experimental = 1000\n",
+        "sponternous = 500\n",
+        "Maximum = 2000\n",
+        "percent_lysis = (experimental-sponternous)/(Maximum-sponternous)*100\n",
+        "print(percent_lysis)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x3_2Pidfcose",
+        "outputId": "0495fff0-0c05-4df6-b69d-a7047acabe89"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "33.33333333333333\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "stock_conc = 100 # mg/ml\n",
+        "dil_factor = 4\n",
+        "final_conc = stock_conc / dil_factor\n",
+        "print(f\"{final_conc} mg/ml\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "U8dziNKvdUPP",
+        "outputId": "639dedf5-948d-431e-c239-f26c1172e11f"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "25.0 mg/ml\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "Stock_conc = 25\n",
+        "dil_factor = 81\n",
+        "Final_conc = stock_conc/dil_factor\n",
+        "print(\"Final conc. :\", Final_conc, \"mg/ml\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SIuLiIjPe3q-",
+        "outputId": "5128c00b-7b96-4878-8bc4-d5ef573dcc43"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Final conc. : 1.2345679012345678 mg/ml\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "stock = 500\n",
+        "dil_factor = 5\n",
+        "steps = 18\n",
+        "final_conc = stock/dil_factor**steps\n",
+        "print(\"final conc.:\", round(final_conc,87652), \"mg/ml\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "TEh7alpWf0Z2",
+        "outputId": "0ad757ed-aff9-4729-d91e-39aaca8de55c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "final conc.: 1.31072e-10 mg/ml\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
